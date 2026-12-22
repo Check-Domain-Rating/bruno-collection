@@ -1,0 +1,23 @@
+meta {
+  name: Get single domain rating
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{base_url}}/ratings?domain=example.com
+  body: none
+  auth: bearer
+}
+
+params:query {
+  domain: example.com
+}
+
+headers {
+  Accept: application/json
+}
+
+auth:bearer {
+  token: {{api_key}}
+}

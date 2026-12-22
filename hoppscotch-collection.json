@@ -1,0 +1,93 @@
+{
+  "v": 2,
+  "name": "CheckDomainRating.com API",
+  "folders": [],
+  "requests": [
+    {
+      "v": "6",
+      "name": "Get single domain rating",
+      "method": "GET",
+      "endpoint": "https://checkdomainrating.com/api/v1/ratings",
+      "params": [
+        {
+          "key": "domain",
+          "value": "example.com",
+          "active": true
+        }
+      ],
+      "headers": [
+        {
+          "key": "Accept",
+          "value": "application/json",
+          "active": true
+        }
+      ],
+      "auth": {
+        "authType": "bearer",
+        "authActive": true,
+        "token": "<<CHECKDOMAINRATING_API_KEY>>"
+      },
+      "body": {
+        "contentType": null,
+        "body": null
+      }
+    },
+    {
+      "v": "6",
+      "name": "Batch domain ratings (up to 100)",
+      "method": "POST",
+      "endpoint": "https://checkdomainrating.com/api/v1/ratings",
+      "params": [],
+      "headers": [
+        {
+          "key": "Accept",
+          "value": "application/json",
+          "active": true
+        },
+        {
+          "key": "Content-Type",
+          "value": "application/json",
+          "active": true
+        }
+      ],
+      "auth": {
+        "authType": "bearer",
+        "authActive": true,
+        "token": "<<CHECKDOMAINRATING_API_KEY>>"
+      },
+      "body": {
+        "contentType": "application/json",
+        "body": "{\n  \"domains\": [\n    \"example.com\",\n    \"https://www.example.org/page\",\n    \"example.net\"\n  ]\n}"
+      }
+    },
+    {
+      "v": "6",
+      "name": "List monthly data downloads",
+      "method": "GET",
+      "endpoint": "https://checkdomainrating.com/api/v1/downloads",
+      "params": [
+        {
+          "key": "expires_in",
+          "value": "3600",
+          "active": true
+        }
+      ],
+      "headers": [
+        {
+          "key": "Accept",
+          "value": "application/json",
+          "active": true
+        }
+      ],
+      "auth": {
+        "authType": "bearer",
+        "authActive": true,
+        "token": "<<CHECKDOMAINRATING_API_KEY>>"
+      },
+      "body": {
+        "contentType": null,
+        "body": null
+      }
+    }
+  ]
+}

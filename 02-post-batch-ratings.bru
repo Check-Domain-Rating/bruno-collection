@@ -1,0 +1,30 @@
+meta {
+  name: Batch domain ratings (up to 100)
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{base_url}}/ratings
+  body: json
+  auth: bearer
+}
+
+headers {
+  Accept: application/json
+  Content-Type: application/json
+}
+
+auth:bearer {
+  token: {{api_key}}
+}
+
+body:json {
+  {
+    "domains": [
+      "example.com",
+      "https://www.example.org/page",
+      "example.net"
+    ]
+  }
+}

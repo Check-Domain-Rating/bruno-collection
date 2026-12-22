@@ -1,0 +1,23 @@
+meta {
+  name: List monthly data downloads
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{base_url}}/downloads?expires_in=3600
+  body: none
+  auth: bearer
+}
+
+params:query {
+  expires_in: 3600
+}
+
+headers {
+  Accept: application/json
+}
+
+auth:bearer {
+  token: {{api_key}}
+}
